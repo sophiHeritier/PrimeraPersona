@@ -8,6 +8,8 @@ TagManager:
   - Projectile
   - Enemy
   - Pickup
+  - EnemyTank
+  - EnemyFast
   layers:
   - Default
   - TransparentFX

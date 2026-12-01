@@ -11,6 +11,14 @@ public class EnemyNavigation : MonoBehaviour
     
     public bool isDead = false;
 
+    //musica
+
+    [Header("Sonido al caminar")]
+    public AudioSource audioSource;
+    public AudioClip walkClip;
+    public float stepInterval = 0.45f;
+    private float nextStepTime = 0f;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -20,6 +28,24 @@ public class EnemyNavigation : MonoBehaviour
         InvokeRepeating("UpdateTarget", 3f, 2f);
 
         enemyAnimator = GetComponentInChildren<Animator>();
+
+        // Configuración de velocidad y escala según el tag del enemigo
+
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (CompareTag("EnemyFast"))
+        {
+            stepInterval = 0.25f; // Pasos más rápidos
+        }
+        else if (CompareTag("EnemyTank"))
+        {
+            stepInterval = 0.75f; // Pasos más lentos y pesados
+        }
+        else
+        {
+            stepInterval = 0.45f; // Ritmo normal ("Enemy")
+        }
     }
 
    
@@ -37,6 +63,21 @@ public class EnemyNavigation : MonoBehaviour
         else
         {
             enemyAnimator.SetBool("IsMoving", false);
+        }
+
+        //musica
+
+        bool isMoving = !isDead && agent != null && agent.velocity.magnitude > 0.1f;
+
+        if (enemyAnimator != null)
+        {
+            enemyAnimator.SetBool("IsMoving", isMoving);
+        }
+
+        if (isMoving && audioSource != null && walkClip != null && Time.time >= nextStepTime)
+        {
+            audioSource.PlayOneShot(walkClip);
+            nextStepTime = Time.time + stepInterval;
         }
     }
 

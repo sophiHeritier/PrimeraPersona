@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2662221378327193490}
   - component: {fileID: 9190851782744609746}
   - component: {fileID: 8540610852408607641}
+  - component: {fileID: 2770967610687813781}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: EnemyFast
@@ -133,9 +134,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReceiveDamage
   healthText: {fileID: 9176488560184642013}
+  healthBarFill: {fileID: 58592719911247323}
+  fullHealthColor: {r: 0, g: 1, b: 0, a: 1}
+  lowHealthColor: {r: 1, g: 0, b: 0, a: 1}
   health: 100
+  alcanceAtaqueReal: 1.6
+  cooldownAtaque: 0.8
   enemyNavigation: {fileID: 0}
   animator: {fileID: 0}
+  deathAudioSource: {fileID: 2770967610687813781}
+  deathClip: {fileID: 8300000, guid: 88a5f0bfec0922e4ba6662906b60b498, type: 3}
 --- !u!195 &9190851782744609746
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -174,6 +182,106 @@ MonoBehaviour:
   target: {fileID: 0}
   enemyAnimator: {fileID: 0}
   isDead: 0
+  audioSource: {fileID: 2770967610687813781}
+  walkClip: {fileID: 8300000, guid: 0afd84533652ee94697155c174ca27a2, type: 3}
+  stepInterval: 0.45
+--- !u!82 &2770967610687813781
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3474275906595505314}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &3622647900615092281
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,7 +314,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1616633709888801503}
-  - {fileID: 5288162725017841594}
   - {fileID: 6093897746763624910}
   m_Father: {fileID: 2922794995711526137}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
@@ -304,15 +411,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4803093744154126045}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.03700018}
-  m_LocalScale: {x: 11.7878475, y: 8.555826, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7264462478600040745}
+  m_Father: {fileID: 1616633709888801503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -16.3269, y: 1041.336}
+  m_AnchoredPosition: {x: 0, y: -0.00012207031}
   m_SizeDelta: {x: 100, y: 10}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &121203484581123275
@@ -382,7 +489,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0.03700018}
   m_LocalScale: {x: 11.7878475, y: 8.555826, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5288162725017841594}
   m_Father: {fileID: 7264462478600040745}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
