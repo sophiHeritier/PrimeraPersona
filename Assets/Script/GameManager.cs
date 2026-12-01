@@ -12,13 +12,13 @@ public class GameManager : MonoBehaviour
     public GameObject defeatPanel;
     public GameObject hudPanel;
 
-    // --- NUEVO: Paneles para Menú Principal y Pausa ---
+    // --- NUEVO: Paneles para Menú Principal y Pausa 
     [Header("Menús Nuevos")]
     public GameObject mainMenuPanel;
     public GameObject pauseMenuPanel;
 
     private bool isGameOver = false;
-    private bool isPaused = false; // --- NUEVO: Estado de pausa ---
+    private bool isPaused = false; // NUEVO: Estado de pausa 
 
     void Awake()
     {
@@ -28,7 +28,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        // --- MODIFICADO/AGREGADO: Si existe un Menú Principal, arranca pausado en el menú ---
+        // MODIFICADO/AGREGADO: Si existe un Menú Principal, arranca pausado en el menú 
         if (mainMenuPanel != null && mainMenuPanel.activeSelf)
         {
             Time.timeScale = 0f;
@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 1f;
             if (victoryPanel) victoryPanel.SetActive(false);
             if (defeatPanel) defeatPanel.SetActive(false);
-            if (pauseMenuPanel) pauseMenuPanel.SetActive(false); // --- NUEVO ---
+            if (pauseMenuPanel) pauseMenuPanel.SetActive(false); //  NUEVO
             if (hudPanel) hudPanel.SetActive(true);
         }
     }
@@ -82,7 +82,7 @@ public class GameManager : MonoBehaviour
         Cursor.visible = false;
     }
 
-    // --- NUEVO: Método para Pausar ---
+    // NUEVO: Método para Pausar 
     //public void PauseGame()
     //{
     //    isPaused = true;

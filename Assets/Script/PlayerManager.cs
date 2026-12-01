@@ -1,3 +1,67 @@
+//using UnityEngine;
+//using UnityEngine.UI;
+//using TMPro;
+
+//public class PlayerManager : MonoBehaviour
+//{
+//    [Header("Vida")]
+//    public int maxHealth = 100;
+//    public int currentHealth;
+//    public TextMeshProUGUI healthText;
+//    public Image healthBar;
+
+//    [Header("Monedas / Puntuación")]
+//    public int coins = 0;
+//    public TextMeshProUGUI coinsText;
+
+//    void Start()
+//    {
+//        currentHealth = maxHealth;
+//        UpdateUI();
+//    }
+
+//    public void TakeDamage(int damage)
+//    {
+//        currentHealth -= damage;
+//        if (currentHealth < 0) currentHealth = 0;
+
+//        UpdateUI();
+
+//        if (currentHealth <= 0)
+//        {
+//            GameManager.Instance.TriggerDefeat();
+//        }
+//    }
+
+
+//    public void AddCoins(int amount)
+//    {
+//        coins += amount;
+//        UpdateUI();
+
+
+//        if (coins >= 5)
+//        {
+//            GameManager.Instance.TriggerVictory();
+//        }
+//    }
+
+//    void UpdateUI()
+//    {
+//        if (healthText != null) healthText.text = currentHealth.ToString();
+//        if (healthBar != null) healthBar.fillAmount = (float)currentHealth / maxHealth;
+//        if (coinsText != null) coinsText.text = coins.ToString();
+//    }
+
+//    private void OnControllerColliderHit(ControllerColliderHit hit)
+//    {
+//        if (hit.gameObject.CompareTag("Enemy"))
+//        {
+//            TakeDamage(10); 
+//        }
+//    }
+//}
+
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -9,6 +73,10 @@ public class PlayerManager : MonoBehaviour
     public int currentHealth;
     public TextMeshProUGUI healthText;
     public Image healthBar;
+
+    [Header("Daño de enemigos")]
+    public float damageCooldown = 0.6f; // Evita recibir daño múltiple en milisegundos
+    private float nextDamageTime = 0f;
 
     [Header("Monedas / Puntuación")]
     public int coins = 0;
@@ -33,13 +101,11 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
-   
     public void AddCoins(int amount)
     {
         coins += amount;
         UpdateUI();
 
-     
         if (coins >= 5)
         {
             GameManager.Instance.TriggerVictory();
@@ -48,16 +114,38 @@ public class PlayerManager : MonoBehaviour
 
     void UpdateUI()
     {
+        float healthRatio = (maxHealth > 0) ? (float)currentHealth / maxHealth : 0f;
+
         if (healthText != null) healthText.text = currentHealth.ToString();
-        if (healthBar != null) healthBar.fillAmount = (float)currentHealth / maxHealth;
+
+        if (healthBar != null)
+        {
+            healthBar.fillAmount = healthRatio;
+            // Cambia progresivamente de rojo (0) a verde (1)
+            healthBar.color = Color.Lerp(Color.red, Color.green, healthRatio);
+        }
+
         if (coinsText != null) coinsText.text = coins.ToString();
     }
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
+        if (Time.time < nextDamageTime) return;
+
         if (hit.gameObject.CompareTag("Enemy"))
         {
-            TakeDamage(10); 
+            nextDamageTime = Time.time + damageCooldown;
+            TakeDamage(10);
+        }
+        else if (hit.gameObject.CompareTag("EnemyFast"))
+        {
+            nextDamageTime = Time.time + damageCooldown;
+            TakeDamage(8); // Puedes cambiarlo a 10 si quieres que haga lo mismo
+        }
+        else if (hit.gameObject.CompareTag("EnemyTank"))
+        {
+            nextDamageTime = Time.time + damageCooldown;
+            TakeDamage(20); // Golpe más fuerte por ser tanque
         }
     }
 }
