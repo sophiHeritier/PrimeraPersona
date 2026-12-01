@@ -12,7 +12,7 @@ public class GameManager : MonoBehaviour
     public GameObject defeatPanel;
     public GameObject hudPanel;
 
-    // --- NUEVO: Paneles para Menú Principal y Pausa 
+    // Paneles para Menú Principal y Pausa 
     [Header("Menús Nuevos")]
     public GameObject mainMenuPanel;
     public GameObject pauseMenuPanel;
@@ -28,7 +28,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        // MODIFICADO/AGREGADO: Si existe un Menú Principal, arranca pausado en el menú 
+        //Si existe un Menú Principal, arranca pausado en el menú 
         if (mainMenuPanel != null && mainMenuPanel.activeSelf)
         {
             Time.timeScale = 0f;
@@ -46,24 +46,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    //// --- NUEVO: Detectar tecla Escape o P para pausar el juego ---
-    //void Update()
-    //{
-    //    if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
-    //    {
-    //        if (!isGameOver && (mainMenuPanel == null || !mainMenuPanel.activeSelf))
-    //        {
-    //            if (isPaused)
-    //            {
-    //                ResumeGame();
-    //            }
-    //            else
-    //            {
-    //                PauseGame();
-    //            }
-    //        }
-    //    }
-    //}
+    
 
     // --- NUEVO: Método para iniciar el juego desde el Menú Principal ---
     public void StartGame()
@@ -73,38 +56,17 @@ public class GameManager : MonoBehaviour
         isPaused = false;
 
         if (mainMenuPanel) mainMenuPanel.SetActive(false);
-        //if (pauseMenuPanel) pauseMenuPanel.SetActive(false);
+      
         if (victoryPanel) victoryPanel.SetActive(false);
+
         if (defeatPanel) defeatPanel.SetActive(false);
+
         if (hudPanel) hudPanel.SetActive(true);
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
-    // NUEVO: Método para Pausar 
-    //public void PauseGame()
-    //{
-    //    isPaused = true;
-    //    Time.timeScale = 0f;
-    //    if (pauseMenuPanel) pauseMenuPanel.SetActive(true);
-    //    if (hudPanel) hudPanel.SetActive(false);
-
-    //    Cursor.lockState = CursorLockMode.None;
-    //    Cursor.visible = true;
-    //}
-
-    //// --- NUEVO: Método para Reanudar desde la Pausa ---
-    //public void ResumeGame()
-    //{
-    //    isPaused = false;
-    //    Time.timeScale = 1f;
-    //    if (pauseMenuPanel) pauseMenuPanel.SetActive(false);
-    //    if (hudPanel) hudPanel.SetActive(true);
-
-    //    Cursor.lockState = CursorLockMode.Locked;
-    //    Cursor.visible = false;
-    //}
 
     public void TriggerVictory()
     {
