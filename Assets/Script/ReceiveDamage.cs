@@ -1,46 +1,93 @@
+
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.AI;
 using TMPro;
 
-public class ReceiveDamage : MonoBehaviour
+public class receiveDamage : MonoBehaviour
 {
     public TextMeshProUGUI healthText;
-
-    public Image healthBar;
-
     public int health = 100;
-
     public EnemyNavigation enemyNavigation;
+
+    [Header("Animación")]
+    public Animator animator;
+
+    private NavMeshAgent agent;
+    private bool isDead = false;
 
     void Start()
     {
-        enemyNavigation = GetComponent<EnemyNavigation>();
+        if (enemyNavigation == null)
+            enemyNavigation = GetComponent<EnemyNavigation>();
+
+        if (animator == null)
+            animator = GetComponent<Animator>();
+
+        agent = GetComponent<NavMeshAgent>();
+
+        // Configura vida y velocidad según el Tag del objeto
+        ConfigurarPorTag();
+
+        if (healthText != null)
+            healthText.text = health.ToString();
     }
 
-
-    void Update()
+    void ConfigurarPorTag()
     {
-        
+        float speed = 3.5f; // Velocidad por defecto
+
+        if (CompareTag("Enemy"))
+        {
+            health = 100;
+            speed = 3.5f;
+        }
+        else if (CompareTag("EnemyTank")) 
+        {
+            health = 250;
+            speed = 1.8f;
+        }
+        else if (CompareTag("EnemyFast")) 
+        {
+            health = 50;
+            speed = 6.5f;
+        }
+
+        if (agent != null)
+        {
+            agent.speed = speed;
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Projectile"))
-        {
-            Debug.Log("Received damage from projectile!");
-           
-            Destroy(collision.gameObject);
+        if (isDead || !collision.gameObject.CompareTag("Projectile"))
+            return;
 
-            health -= 25; 
+        Destroy(collision.gameObject);
+
+        health = Mathf.Max(0, health - 25);
+
+        if (healthText != null)
             healthText.text = health.ToString();
-            healthBar.fillAmount = health / 100f;
 
-            if (health <= 0)
-            {
-                Debug.Log("Enemy has died!");
-                enemyNavigation.Die();
-            }
+        if (health <= 0)
+        {
+            Die();
         }
     }
-    
+
+    private void Die()
+    {
+        isDead = true;
+
+        Collider col = GetComponent<Collider>();
+        if (col != null)
+            col.enabled = false;
+
+        if (animator != null)
+            animator.SetTrigger("Die");
+
+        if (enemyNavigation != null)
+            enemyNavigation.Die();
+    }
 }

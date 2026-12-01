@@ -133,9 +133,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReceiveDamage
   healthText: {fileID: 9176488560184642013}
-  healthBar: {fileID: 58592719911247323}
   health: 100
   enemyNavigation: {fileID: 0}
+  animator: {fileID: 0}
 --- !u!195 &9190851782744609746
 NavMeshAgent:
   m_ObjectHideFlags: 0
