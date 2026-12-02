@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -11,12 +12,16 @@ public class PlayerManager : MonoBehaviour
     public Image healthBar;
 
     [Header("Daño de enemigos")]
-    public float damageCooldown = 0.6f; // Evita recibir daño múltiple en milisegundos
+    public float damageCooldown = 0.6f; 
     private float nextDamageTime = 0f;
 
     [Header("Monedas / Puntuación")]
     public int coins = 0;
     public TextMeshProUGUI coinsText;
+
+    [Header("Sonido en cada colisión de enemigos")]
+    public AudioSource deathAudioSource;
+    public AudioClip deathClip;
 
     void Start()
     {
@@ -71,17 +76,28 @@ public class PlayerManager : MonoBehaviour
         if (hit.gameObject.CompareTag("Enemy"))
         {
             nextDamageTime = Time.time + damageCooldown;
+            PlayEnemyCollisionSound();
             TakeDamage(10);
         }
         else if (hit.gameObject.CompareTag("EnemyFast"))
         {
             nextDamageTime = Time.time + damageCooldown;
-            TakeDamage(8); // Puedes cambiarlo a 10 si quieres que haga lo mismo
+            PlayEnemyCollisionSound();
+            TakeDamage(8);
         }
         else if (hit.gameObject.CompareTag("EnemyTank"))
         {
             nextDamageTime = Time.time + damageCooldown;
-            TakeDamage(20); // Golpe más fuerte por ser tanque
+            PlayEnemyCollisionSound();
+            TakeDamage(20);
+        }
+    }
+
+    private void PlayEnemyCollisionSound()
+    {
+        if (deathAudioSource != null && deathClip != null)
+        {
+            deathAudioSource.PlayOneShot(deathClip);
         }
     }
 }
