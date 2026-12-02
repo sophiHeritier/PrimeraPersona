@@ -19,6 +19,8 @@ public class PlayerManager : MonoBehaviour
     public int coins = 0;
     public TextMeshProUGUI coinsText;
 
+    //musica
+
     [Header("Sonido en cada colisión de enemigos")]
     public AudioSource deathAudioSource;
     public AudioClip deathClip;
