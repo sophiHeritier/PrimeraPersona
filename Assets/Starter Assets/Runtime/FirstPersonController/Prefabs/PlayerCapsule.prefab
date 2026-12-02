@@ -372,9 +372,11 @@ MonoBehaviour:
   lookFromTouch: 0
   cursorLocked: 1
   cursorInputForLook: 1
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 1815619541288774671, guid: 059875f013eaba14a94ebfae0094fcae, type: 3}
   projectileSpawnPoint: {fileID: 0}
-  projectileForce: 20
+  projectileForce: 50
+  shootAudioSource: {fileID: 0}
+  shootClip: {fileID: 0}
 --- !u!114 &8616685848737228376
 MonoBehaviour:
   m_ObjectHideFlags: 0

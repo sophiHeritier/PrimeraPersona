@@ -17,7 +17,7 @@ namespace StarterAssets
 		public bool analogMovement;
 		public bool lookFromTouch;
 
-        [Header("Mouse Cursor Settings")]
+		[Header("Mouse Cursor Settings")]
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
 
@@ -29,14 +29,14 @@ namespace StarterAssets
 		public float projectileForce = 20f;
 
 #if ENABLE_INPUT_SYSTEM
-        public void OnMove(InputValue value)
+		public void OnMove(InputValue value)
 		{
 			MoveInput(value.Get<Vector2>());
 		}
 
 		public void OnLook(InputValue value)
 		{
-			if(cursorInputForLook)
+			if (cursorInputForLook)
 			{
 				lookFromTouch = false;
 				LookInput(value.Get<Vector2>());
@@ -54,28 +54,28 @@ namespace StarterAssets
 		}
 
 		public void OnShoot(InputValue value)
-        {
-            Debug.Log("Shoot action triggered");
+		{
+			Debug.Log("Shoot action triggered");
 			Shoot();
-        }
+		}
 
 #endif
 
 		private void Shoot()
-        {
-            Debug.Log("REAL SHOOTING LOGIC GOES HERE");
+		{
+			Debug.Log("REAL SHOOTING LOGIC GOES HERE");
 
 			GameObject newProjectile = Instantiate(projectilePrefab, projectileSpawnPoint.position, transform.rotation);
 
-            newProjectile.GetComponent<Rigidbody>().AddForce(projectileSpawnPoint.up * projectileForce, ForceMode.Impulse);
+			newProjectile.GetComponent<Rigidbody>().AddForce(projectileSpawnPoint.up * projectileForce, ForceMode.Impulse);
 
-			Destroy(newProjectile, 5f); 
-        }
+			Destroy(newProjectile, 5f);
+		}
 
-        public void MoveInput(Vector2 newMoveDirection)
+		public void MoveInput(Vector2 newMoveDirection)
 		{
 			move = newMoveDirection;
-		} 
+		}
 
 		public void LookInput(Vector2 newLookDirection)
 		{
@@ -91,7 +91,7 @@ namespace StarterAssets
 		{
 			sprint = newSprintState;
 		}
-		
+
 		private void OnApplicationFocus(bool hasFocus)
 		{
 			SetCursorState(cursorLocked);
@@ -102,5 +102,5 @@ namespace StarterAssets
 			Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
 		}
 	}
-	
+
 }
