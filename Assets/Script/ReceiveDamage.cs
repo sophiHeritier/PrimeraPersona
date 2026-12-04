@@ -38,6 +38,11 @@ public class receiveDamage : MonoBehaviour
     public Vector3 particleOffset = new Vector3(0f, 1f, 0f);
     public float particleDestroyDelay = 3f;
 
+    //partículas
+    [Header("Objeto al morir (Drop)")]
+    public GameObject dropPrefab;
+    public Vector3 dropOffset = new Vector3(0f, 0.5f, 0f);
+
     void Start()
     {
         if (enemyNavigation == null)
@@ -156,6 +161,48 @@ public class receiveDamage : MonoBehaviour
         }
     }
 
+    //private void Die()
+    //{
+    //    if (isDead) return;
+    //    isDead = true;
+
+    //    foreach (Collider col in GetComponents<Collider>())
+    //    {
+    //        col.enabled = false;
+    //    }
+
+    //    SpawnDeathParticles();
+
+    //    if (animator != null)
+    //        animator.SetTrigger("Die");
+
+    //    if (enemyNavigation != null)
+    //        enemyNavigation.Die();
+
+    //    // Reproduce el sonido de muerte si está configurado
+    //    if (deathAudioSource != null && deathClip != null)
+    //    {
+    //        deathAudioSource.PlayOneShot(deathClip);
+    //    }
+    //}
+
+    //private void SpawnDeathParticles()
+    //{
+    //    if (deathParticlesPrefab == null) return;
+
+    //    Vector3 spawnPos = transform.position + particleOffset;
+    //    ParticleSystem spawnedParticles = Instantiate(deathParticlesPrefab, spawnPos, Quaternion.identity);
+
+    //    // Opcional: ajusta tamaño según el Tag del enemigo
+    //    float mult = 1f;
+    //    if (CompareTag("EnemyTank")) mult = 1.4f;
+    //    else if (CompareTag("EnemyFast")) mult = 0.8f;
+
+    //    spawnedParticles.transform.localScale = Vector3.one * mult;
+    //    spawnedParticles.Play();
+
+    //    Destroy(spawnedParticles.gameObject, particleDestroyDelay);
+    //}
     private void Die()
     {
         if (isDead) return;
@@ -166,7 +213,7 @@ public class receiveDamage : MonoBehaviour
             col.enabled = false;
         }
 
-        SpawnDeathParticles();
+        SpawnDrop();
 
         if (animator != null)
             animator.SetTrigger("Die");
@@ -174,28 +221,17 @@ public class receiveDamage : MonoBehaviour
         if (enemyNavigation != null)
             enemyNavigation.Die();
 
-        // Reproduce el sonido de muerte si está configurado
         if (deathAudioSource != null && deathClip != null)
         {
             deathAudioSource.PlayOneShot(deathClip);
         }
     }
 
-    private void SpawnDeathParticles()
+    private void SpawnDrop()
     {
-        if (deathParticlesPrefab == null) return;
+        if (dropPrefab == null) return;
 
-        Vector3 spawnPos = transform.position + particleOffset;
-        ParticleSystem spawnedParticles = Instantiate(deathParticlesPrefab, spawnPos, Quaternion.identity);
-
-        // Opcional: ajusta tamaño según el Tag del enemigo
-        float mult = 1f;
-        if (CompareTag("EnemyTank")) mult = 1.4f;
-        else if (CompareTag("EnemyFast")) mult = 0.8f;
-
-        spawnedParticles.transform.localScale = Vector3.one * mult;
-        spawnedParticles.Play();
-
-        Destroy(spawnedParticles.gameObject, particleDestroyDelay);
+        Vector3 spawnPos = transform.position + dropOffset;
+        Instantiate(dropPrefab, spawnPos, Quaternion.identity);
     }
 }
