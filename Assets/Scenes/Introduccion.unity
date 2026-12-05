@@ -1658,6 +1658,7 @@ GameObject:
   m_Component:
   - component: {fileID: 853114327}
   - component: {fileID: 853114326}
+  - component: {fileID: 853114328}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1697,6 +1698,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &853114328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 853114325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ea5a227edf3a7c44b4e049c42e436c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExperienceBar
+  xpBarFill: {fileID: 0}
+  xpText: {fileID: 0}
+  currentXP: 0
+  maxXP: 100
+  level: 1
 --- !u!1 &874605735
 GameObject:
   m_ObjectHideFlags: 0
@@ -5079,6 +5097,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2770967610687813781, guid: 82fd4b5ab3f6e3d4c8ba317a6732c859, type: 3}
+      propertyPath: m_Volume
+      value: 0.465
+      objectReference: {fileID: 0}
     - target: {fileID: 2922794995711526137, guid: 82fd4b5ab3f6e3d4c8ba317a6732c859, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.496
