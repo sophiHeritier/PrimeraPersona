@@ -2306,13 +2306,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5caee5f3ab94c704b99ebffa1cf8a624, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseOrOptionsPanel
-  optionsPanel: {fileID: 0}
-  pauseGameWhenOpen: 1
-  menuSceneName: MainMenu
-  transitionDelay: 0.2
-  audioSource: {fileID: 0}
-  clickClip: {fileID: 0}
-  isTransitioning: 0
 --- !u!1 &874605735
 GameObject:
   m_ObjectHideFlags: 0
@@ -3285,7 +3278,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1064959918}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 853114326}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: RestartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1064959918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5717,7 +5722,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2106001648}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 853114326}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: IrAlMenuPrincipal
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2106001648
 MonoBehaviour:
   m_ObjectHideFlags: 0
