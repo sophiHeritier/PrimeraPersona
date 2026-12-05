@@ -126,3 +126,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
   coinValue: 1
+  coinClip: {fileID: 8300000, guid: 61464a9d0bf5f8f44a17040f1f6cd852, type: 3}
+  coinVolume: 1

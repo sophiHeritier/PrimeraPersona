@@ -130,5 +130,5 @@ MonoBehaviour:
   spawnParticlesPrefab: {fileID: 0}
   particleOffset: {x: 0, y: 0, z: 0}
   particleDestroyDelay: 3
-  pickupClip: {fileID: 0}
+  pickupClip: {fileID: 8300000, guid: 57ff8df580f76c243a2f36b20a24b3aa, type: 3}
   pickupVolume: 1
