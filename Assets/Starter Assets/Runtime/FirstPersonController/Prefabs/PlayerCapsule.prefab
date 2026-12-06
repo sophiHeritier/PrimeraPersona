@@ -375,8 +375,6 @@ MonoBehaviour:
   projectilePrefab: {fileID: 1815619541288774671, guid: 059875f013eaba14a94ebfae0094fcae, type: 3}
   projectileSpawnPoint: {fileID: 0}
   projectileForce: 50
-  shootAudioSource: {fileID: 0}
-  shootClip: {fileID: 0}
 --- !u!114 &8616685848737228376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -491,11 +489,19 @@ MonoBehaviour:
   currentHealth: 100
   healthText: {fileID: 0}
   healthBar: {fileID: 0}
-  damageCooldown: 0.6
   coins: 0
   coinsText: {fileID: 0}
+  usarVictoriaPorMonedas: 0
+  xpBar: {fileID: 0}
+  xpText: {fileID: 0}
+  nivelActual: 1
+  contarEnemigosAutomatico: 1
+  xpNecesariaManual: 5
+  incrementoXpPorNivel: 0
   deathAudioSource: {fileID: 318576789787745881}
   deathClip: {fileID: 8300000, guid: 6cb0aadacd977fe43b0ca570a42cadc8, type: 3}
+  coinAudioSource: {fileID: 0}
+  coinPickupClip: {fileID: 0}
 --- !u!54 &2498378872913043487
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -518,8 +524,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 1
