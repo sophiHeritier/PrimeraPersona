@@ -36,6 +36,15 @@ public class PlayerManager : MonoBehaviour
     public AudioSource coinAudioSource;
     public AudioClip coinPickupClip;
 
+    //contador de kills
+    [Header("Kills de la partida")]
+    public int kills = 0;
+
+    public void AddKill(int amount = 1)
+    {
+        kills += amount;
+    }
+
 
     void Start()
     {

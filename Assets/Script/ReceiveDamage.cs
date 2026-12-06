@@ -43,6 +43,15 @@ public class receiveDamage : MonoBehaviour
     private int maxHealth;
     private bool isDead = false;
 
+    //contador de kills
+    [Header("Kills de la partida")]
+    public int kills = 0;
+
+    public void AddKill(int amount = 1)
+    {
+        kills += amount;
+    }
+
     void Start()
     {
         if (enemyNavigation == null)
@@ -158,6 +167,12 @@ public class receiveDamage : MonoBehaviour
             col.enabled = false;
         }
 
+        //contador de kills
+        if (playerManager != null)
+        {
+            playerManager.AddKill(1);
+        }
+
         // 2. Detiene el movimiento y colisión del NavMeshAgent
         if (agent != null)
         {
@@ -185,7 +200,7 @@ public class receiveDamage : MonoBehaviour
             particles.Play(true);
             Destroy(particles.gameObject, particleDestroyDelay);
         }
-
+     
         // 6. Suelta el Drop
         if (dropPrefab != null)
         {
@@ -204,6 +219,7 @@ public class receiveDamage : MonoBehaviour
         if (enemyNavigation != null)
             enemyNavigation.Die();
 
+   
         // 7. Destruye el cuerpo completamente tras X segundos
         Destroy(gameObject, tiempoDesaparecer);
     }
