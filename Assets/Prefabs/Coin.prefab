@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1125160007064788820}
   - component: {fileID: 8417652249462711809}
   - component: {fileID: 3386308557584123653}
-  - component: {fileID: 7643591762172679000}
+  - component: {fileID: 3583022480653464567}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -113,7 +113,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7643591762172679000
+--- !u!114 &3583022480653464567
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,9 +122,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 8983781594961709390}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 138180c88c3dbbf4da039ad00d4139bd, type: 3}
+  m_Script: {fileID: 11500000, guid: cbb305533127b164aa4a4c644c341a4a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Coin
-  coinValue: 1
-  coinClip: {fileID: 8300000, guid: 61464a9d0bf5f8f44a17040f1f6cd852, type: 3}
-  coinVolume: 1
+  m_EditorClassIdentifier: Assembly-CSharp::ObjetoInteractuable
+  mensajePrompt: Recoger
+  monedasQueDa: 1
+  vidaQueCura: 0
+  sonidoRecoger: {fileID: 8300000, guid: 61464a9d0bf5f8f44a17040f1f6cd852, type: 3}
+  alRecoger:
+    m_PersistentCalls:
+      m_Calls: []
