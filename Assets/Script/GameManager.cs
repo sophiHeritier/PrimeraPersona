@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -148,7 +147,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    // --- BOTÓN 1: REINICIAR ---
+    // BOTÓN 1: REINICIAR 
     public void RestartGame()
     {
         Time.timeScale = 1f;
@@ -157,7 +156,7 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    // --- BOTÓN 2: IR AL MENÚ PRINCIPAL ---
+    // BOTÓN 2: IR AL MENÚ PRINCIPAL
     public void IrAlMenuPrincipal()
     {
         Time.timeScale = 1f;
@@ -171,7 +170,7 @@ public class GameManager : MonoBehaviour
         Application.Quit();
     }
 
-  
+    //GUARDAR PARTIDA ACTUAL
     private void GuardarPartidaActual()
     {
         PlayerManager player = FindFirstObjectByType<PlayerManager>();

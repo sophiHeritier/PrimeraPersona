@@ -60,8 +60,8 @@ namespace StarterAssets
 		}
 
 #endif
-
-		private void Shoot()
+        //shooting logic
+        private void Shoot()
 		{
 			Debug.Log("REAL SHOOTING LOGIC GOES HERE");
 

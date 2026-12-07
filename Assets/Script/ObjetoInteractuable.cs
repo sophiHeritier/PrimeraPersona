@@ -8,7 +8,7 @@ public class ObjetoInteractuable : MonoBehaviour
 
     [Header("Efectos al recoger")]
     public int monedasQueDa = 0;
-    public int vidaQueCura = 0;
+    //public int vidaQueCura = 0;
     public AudioClip sonidoRecoger;
 
     [Header("Evento Extra (Opcional)")]
@@ -31,11 +31,11 @@ public class ObjetoInteractuable : MonoBehaviour
                 player.AddCoins(monedasQueDa);
             }
 
-            if (vidaQueCura > 0)
-            {
-                player.currentHealth = Mathf.Min(player.maxHealth, player.currentHealth + vidaQueCura);
-                player.SendMessage("UpdateUI", SendMessageOptions.DontRequireReceiver);
-            }
+            //if (vidaQueCura > 0)
+            //{
+            //    player.currentHealth = Mathf.Min(player.maxHealth, player.currentHealth + vidaQueCura);
+            //    player.SendMessage("UpdateUI", SendMessageOptions.DontRequireReceiver);
+            //}
         }
 
         Destroy(gameObject);
