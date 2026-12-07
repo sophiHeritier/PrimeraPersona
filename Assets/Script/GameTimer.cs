@@ -82,18 +82,7 @@ public class GameTimer : MonoBehaviour
         rt.sizeDelta = new Vector2(350f, 50f);
     }
 
-    // Métodos útiles por si quieres reiniciar el tiempo o leerlo al ganar
-    //public void ResetTimer()
-    //{
-    //    elapsedTime = 0f;
-    //    ActualizarTextoTiempo();
-    //}
 
-    //public string GetFormattedTime()
-    //{
-    //    return timerText != null ? timerText.text : "0s";
-    //}
-    // Métodos útiles por si quieres reiniciar el tiempo o leerlo al ganar
     public void ResetTimer()
     {
         elapsedTime = 0f;

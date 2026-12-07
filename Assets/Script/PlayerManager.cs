@@ -125,27 +125,7 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
-    //public void AddExperience(int amount)
-    //{
-    //    xpActual += contarEnemigosAutomatico ? 1 : amount;
-    //    bool subioNivel = false;
-
-    //    // Mientras la experiencia alcance o supere el total, sube de nivel y reinicia la barra
-    //    while (xpActual >= xpTotalNivel)
-    //    {
-    //        xpActual -= xpTotalNivel;
-    //        nivelActual++;
-    //        xpTotalNivel = Mathf.Max(1, xpTotalNivel + incrementoXpPorNivel);
-    //        subioNivel = true;
-    //    }
-
-    //    UpdateUI();
-
-    //    if (subioNivel && GameSaveData.Instance != null)
-    //    {
-    //        GameSaveData.Instance.SaveLevel(nivelActual);
-    //    }
-    //}
+   
     public void AddExperience(int amount)
     {
         xpActual += contarEnemigosAutomatico ? 1 : amount;
