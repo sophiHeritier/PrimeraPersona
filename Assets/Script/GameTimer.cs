@@ -1,19 +1,3 @@
-//using UnityEngine;
-
-//public class GameTimer : MonoBehaviour
-//{
-//    // Start is called once before the first execution of Update after the MonoBehaviour is created
-//    void Start()
-//    {
-
-//    }
-
-//    // Update is called once per frame
-//    void Update()
-//    {
-
-//    }
-//}
 
 using UnityEngine;
 using TMPro;
@@ -99,6 +83,17 @@ public class GameTimer : MonoBehaviour
     }
 
     // Métodos útiles por si quieres reiniciar el tiempo o leerlo al ganar
+    //public void ResetTimer()
+    //{
+    //    elapsedTime = 0f;
+    //    ActualizarTextoTiempo();
+    //}
+
+    //public string GetFormattedTime()
+    //{
+    //    return timerText != null ? timerText.text : "0s";
+    //}
+    // Métodos útiles por si quieres reiniciar el tiempo o leerlo al ganar
     public void ResetTimer()
     {
         elapsedTime = 0f;
@@ -108,5 +103,10 @@ public class GameTimer : MonoBehaviour
     public string GetFormattedTime()
     {
         return timerText != null ? timerText.text : "0s";
+    }
+
+    public float GetElapsedTime()
+    {
+        return elapsedTime;
     }
 }

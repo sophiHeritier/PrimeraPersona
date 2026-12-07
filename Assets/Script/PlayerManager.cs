@@ -45,7 +45,6 @@ public class PlayerManager : MonoBehaviour
         kills += amount;
     }
 
-
     void Start()
     {
         currentHealth = maxHealth;
@@ -126,19 +125,47 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
+    //public void AddExperience(int amount)
+    //{
+    //    xpActual += contarEnemigosAutomatico ? 1 : amount;
+    //    bool subioNivel = false;
+
+    //    // Mientras la experiencia alcance o supere el total, sube de nivel y reinicia la barra
+    //    while (xpActual >= xpTotalNivel)
+    //    {
+    //        xpActual -= xpTotalNivel;
+    //        nivelActual++;
+    //        xpTotalNivel = Mathf.Max(1, xpTotalNivel + incrementoXpPorNivel);
+    //        subioNivel = true;
+    //    }
+
+    //    UpdateUI();
+
+    //    if (subioNivel && GameSaveData.Instance != null)
+    //    {
+    //        GameSaveData.Instance.SaveLevel(nivelActual);
+    //    }
+    //}
     public void AddExperience(int amount)
     {
         xpActual += contarEnemigosAutomatico ? 1 : amount;
+        bool subioNivel = false;
 
-        // Mientras la experiencia alcance o supere el total, sube de nivel y reinicia la barra
-        while (xpActual >= xpTotalNivel)
+        if (xpActual >= xpTotalNivel)
         {
-            xpActual -= xpTotalNivel;
             nivelActual++;
             xpTotalNivel = Mathf.Max(1, xpTotalNivel + incrementoXpPorNivel);
+            // Mantiene la barra llena en el nuevo nivel en lugar de vaciarla a 0
+            xpActual = xpTotalNivel;
+            subioNivel = true;
         }
 
         UpdateUI();
+
+        if (subioNivel && GameSaveData.Instance != null)
+        {
+            GameSaveData.Instance.SaveLevel(nivelActual);
+        }
     }
 
     void UpdateUI()

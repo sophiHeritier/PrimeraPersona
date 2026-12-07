@@ -502,6 +502,7 @@ MonoBehaviour:
   deathClip: {fileID: 8300000, guid: 6cb0aadacd977fe43b0ca570a42cadc8, type: 3}
   coinAudioSource: {fileID: 0}
   coinPickupClip: {fileID: 0}
+  kills: 0
 --- !u!54 &2498378872913043487
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -524,8 +525,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 1
