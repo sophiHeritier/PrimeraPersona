@@ -5,7 +5,7 @@ public class GameSaveData : MonoBehaviour
 {
     public static GameSaveData Instance { get; private set; }
 
-    // Claves constantes para evitar errores por mayúsculas o tipeos
+    // Claves constantes para el guardado de datos
     private const string KEY_BEST_COINS = "BestCoins";
     private const string KEY_HIGH_SCORE = "HighScore";
     private const string KEY_LAST_SCORE = "LastScore";
@@ -20,7 +20,7 @@ public class GameSaveData : MonoBehaviour
     public int lastScore = 0;
     public int bestKills = 0;
     public int highestLevel = 1;
-    public string bestTimeFormatted = "--:--";
+    public string bestTimeFormatted = "--:--"; 
     public float bestTimeSeconds = float.MaxValue;
 
     void Awake()
@@ -58,7 +58,7 @@ public class GameSaveData : MonoBehaviour
         }
     }
 
-    // 2. MODIFICAR (quedándose con lo mejor) y 3. GUARDAR al terminar el nivel/partida
+    //  MODIFICAR (quedándose con lo mejor) y GUARDAR al terminar el nivel/partida
     public void SaveMatchData(int matchCoins, int matchScore, int matchKills, int currentLevel = 1, float timeSeconds = 0f, string timeFormatted = "0s", bool esVictoria = true)
     {
         lastScore = matchScore;
@@ -101,6 +101,7 @@ public class GameSaveData : MonoBehaviour
         PlayerPrefs.Save();
     }
 
+    // Guarda los datos al salir del juego
     private void OnApplicationQuit()
     {
         PlayerPrefs.Save();

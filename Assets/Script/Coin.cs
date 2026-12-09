@@ -8,6 +8,7 @@ public class Coin : MonoBehaviour
     public AudioClip coinClip;
     [Range(0f, 1f)] public float coinVolume = 1f;
 
+    // Evito recoger la moneda varias veces
     private bool collected = false;
 
     private void OnTriggerEnter(Collider other)
@@ -19,6 +20,7 @@ public class Coin : MonoBehaviour
         {
             PlayerManager player = other.GetComponent<PlayerManager>();
 
+            // Verifica si el jugador tiene el componente PlayerManager
             if (player != null)
             {
                 collected = true;

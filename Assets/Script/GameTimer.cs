@@ -1,11 +1,10 @@
-
 using UnityEngine;
 using TMPro;
 
 public class GameTimer : MonoBehaviour
 {
     [Header("Texto en pantalla (opcional)")]
-    public TextMeshProUGUI timerText; // Si lo dejas vacío, se crea solo en el HUDpanel
+    public TextMeshProUGUI timerText; 
 
     private float elapsedTime = 0f;
 
@@ -37,31 +36,34 @@ public class GameTimer : MonoBehaviour
 
         if (dias > 0)
         {
-            // Días, horas, minutos y segundos (ej: 1d 02:15:09)
+            // Días, horas, minutos y segundos 
             timerText.text = $"{dias}d {horas:00}:{minutos:00}:{segundos:00}";
         }
         else if (horas > 0)
         {
-            // Horas, minutos y segundos (ej: 01:15:09)
+            // Horas, minutos y segundos 
             timerText.text = $"{horas:00}:{minutos:00}:{segundos:00}";
         }
         else if (minutos > 0)
         {
-            // Minutos y segundos (ej: 04:09)
+            // Minutos y segundos 
             timerText.text = $"{minutos:00}:{segundos:00}";
         }
         else
         {
-            // Solo segundos (ej: 23s)
+            // Solo segundos 
             timerText.text = $"{segundos}s";
         }
     }
 
+    
     private void CrearTextoTimerAutomatico()
     {
+        
         Canvas canvas = FindFirstObjectByType<Canvas>();
         if (canvas == null) return;
 
+        
         Transform padreUI = canvas.transform.Find("HUDpanel");
         if (padreUI == null) padreUI = canvas.transform;
 

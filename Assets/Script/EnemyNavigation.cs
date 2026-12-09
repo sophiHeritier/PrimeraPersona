@@ -3,6 +3,7 @@ using UnityEngine.AI;
 
 public class EnemyNavigation : MonoBehaviour
 {
+    // Define los posibles estados del enemigo
     public enum EnemyState
     {
         Idle,
@@ -31,6 +32,7 @@ public class EnemyNavigation : MonoBehaviour
 
     void Start()
     {
+        // Inicializa componentes y busca al jugador automáticamente
         if (agent == null)
             agent = GetComponent<NavMeshAgent>();
 
@@ -44,6 +46,7 @@ public class EnemyNavigation : MonoBehaviour
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
 
+        // Según el tipo de enemigo
         if (CompareTag("EnemyFast"))
         {
             stepInterval = 0.25f; // Pasos más rápidos
@@ -54,7 +57,7 @@ public class EnemyNavigation : MonoBehaviour
         }
         else
         {
-            stepInterval = 0.45f; // Ritmo normal ("Enemy")
+            stepInterval = 0.45f; // Ritmo normal 
         }
 
         ChangeState(EnemyState.Idle);
@@ -63,11 +66,16 @@ public class EnemyNavigation : MonoBehaviour
 
     void Update()
     {
+
+        // Si el enemigo está muerto
+
         if (isDead || currentState == EnemyState.Dead)
         {
             HandleDeadState();
             return;
         }
+
+        // Si no hay objetivo, vuelve al estado Idle
 
         if (target == null)
         {
@@ -75,7 +83,7 @@ public class EnemyNavigation : MonoBehaviour
             HandleIdleState();
             return;
         }
-
+        
         float distancia = GetHorizontalDistanceToTarget();
 
         if (currentState == EnemyState.Idle && distancia <= chaseRange)
@@ -87,8 +95,11 @@ public class EnemyNavigation : MonoBehaviour
             ChangeState(EnemyState.Idle);
         }
 
+        // Maneja el comportamiento según el estado actual
+
         switch (currentState)
         {
+          
             case EnemyState.Idle:
                 HandleIdleState();
                 break;
@@ -107,6 +118,7 @@ public class EnemyNavigation : MonoBehaviour
         }
     }
 
+    // Calcula la distancia horizontal al objetivo 
     private float GetHorizontalDistanceToTarget()
     {
         Vector3 posEnemigo = new Vector3(transform.position.x, 0f, transform.position.z);
@@ -114,6 +126,7 @@ public class EnemyNavigation : MonoBehaviour
         return Vector3.Distance(posEnemigo, posJugador);
     }
 
+    // Cambia el estado del enemigo y ajusta el comportamiento según el nuevo estado
     public void ChangeState(EnemyState newState)
     {
         if (currentState == EnemyState.Dead && newState != EnemyState.Dead)
@@ -167,12 +180,12 @@ public class EnemyNavigation : MonoBehaviour
         }
     }
 
-    private void HandleIdleState()
+    private void HandleIdleState() 
     {
-        if (agent != null && agent.isOnNavMesh && !agent.isStopped)
+        if (agent != null && agent.isOnNavMesh && !agent.isStopped) 
             agent.isStopped = true;
 
-        if (enemyAnimator != null)
+        if (enemyAnimator != null) 
             enemyAnimator.SetBool("IsMoving", false);
     }
 
@@ -217,11 +230,12 @@ public class EnemyNavigation : MonoBehaviour
             enemyAnimator.SetBool("IsMoving", false);
     }
 
+    // Actualiza el destino                   
     private void UpdateTarget()
     {
         if (isDead || currentState != EnemyState.Chasing || target == null)
             return;
-
+ 
         if (agent != null && agent.isOnNavMesh)
         {
             agent.destination = target.position;

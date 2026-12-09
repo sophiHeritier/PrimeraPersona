@@ -47,11 +47,11 @@ public class GameManager : MonoBehaviour
             if (hudPanel) hudPanel.SetActive(true);
         }
 
-        // Inicia la corrutina que escucha la tecla Escape durante toda la partida
+        // la tecla Escape 
         StartCoroutine(EscucharTeclaPausa());
     }
 
-    // Corrutina para pausar / reanudar con Escape
+    // Para pausar / reanudar con Escape
     private IEnumerator EscucharTeclaPausa()
     {
         while (true)
@@ -182,6 +182,7 @@ public class GameManager : MonoBehaviour
             float segundos = timer != null ? timer.GetElapsedTime() : 0f;
             string tiempoTexto = timer != null ? timer.GetFormattedTime() : "0s";
 
+            // Guardar los datos de la partida actual en GameSaveData
             GameSaveData.Instance.SaveMatchData(
                 player.coins,
                 puntajePartida,

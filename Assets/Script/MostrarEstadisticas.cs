@@ -7,6 +7,8 @@ public class MostrarEstadisticasMenu : MonoBehaviour
     [Header("Texto en el Menú Principal")]
     public TextMeshProUGUI textoEstadisticas;
 
+    // Claves constantes para el guardado de datos
+
     private const string KEY_BEST_COINS = "BestCoins";
     private const string KEY_HIGH_SCORE = "HighScore";
     private const string KEY_LAST_SCORE = "LastScore";

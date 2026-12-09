@@ -5,11 +5,14 @@ using TMPro;
 
 public class PlayerManager : MonoBehaviour
 {
+    //vida pj
     [Header("Vida")]
     public int maxHealth = 200;
     public int currentHealth;
     public TextMeshProUGUI healthText;
     public Image healthBar;
+
+    //moneda
 
     [Header("Monedas / Puntuación")]
     public int coins = 0;
@@ -18,11 +21,13 @@ public class PlayerManager : MonoBehaviour
 
     [Header("Barra y Niveles (LVL)")]
     public Image xpBar;
-    public TextMeshProUGUI xpText;                  // Muestra "LVL 1 | 0 / 7" (si está vacío, se crea solo)
-    public int nivelActual = 1;                     // Empieza en Nivel 1
-    public bool contarEnemigosAutomatico = true;    // Toma la cantidad inicial de enemigos en escena
-    public int xpNecesariaManual = 5;               // Se usa si desmarcas la opción de arriba
-    public int incrementoXpPorNivel = 0;            // Opcional: suma más enemigos requeridos al subir de nivel (ej: 2)
+
+    //muestra el nivel actual y la cantidad de enemigos derrotados, los que faltan = nivel de experiencia
+    public TextMeshProUGUI xpText;                  
+    public int nivelActual = 1; //xp actual
+    public bool contarEnemigosAutomatico = true; // Toma la cantidad inicial de enemigos en escena necesarioas para subir de nivel
+    public int xpNecesariaManual = 5; // 2da opcion ingreso manual de xp para subir de nivel
+    public int incrementoXpPorNivel = 0; // Determina cuánto aumenta el requisito de experiencia al subir de nivel.
 
     private int xpActual = 0;
     private int xpTotalNivel = 0;
@@ -53,13 +58,13 @@ public class PlayerManager : MonoBehaviour
         {
             CrearTextoContadorAutomatico();
         }
-
+        //xp para subir de nivel
         if (contarEnemigosAutomatico)
         {
             receiveDamage[] enemigosEnEscena = FindObjectsByType<receiveDamage>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             xpTotalNivel = Mathf.Max(1, enemigosEnEscena.Length);
         }
-        else
+        else//desactiva
         {
             xpTotalNivel = Mathf.Max(1, xpNecesariaManual);
         }
@@ -67,17 +72,22 @@ public class PlayerManager : MonoBehaviour
         UpdateUI();
     }
 
+    // Barra de Experiencia 
     private void CrearTextoContadorAutomatico()
     {
+        // Busca un Canvas en la escena para crear el texto
         Canvas canvas = FindFirstObjectByType<Canvas>();
         if (canvas == null) return;
 
+        // Busca un objeto padre para el texto, si existe un panel de HUD
         Transform padreUI = canvas.transform.Find("HUDpanel");
         if (padreUI == null) padreUI = canvas.transform;
 
+        // Crea un nuevo GameObject para el texto y lo configura
         GameObject textObj = new GameObject("ContadorNivelTMP", typeof(RectTransform));
         textObj.transform.SetParent(padreUI, false);
 
+        // Edita el componente TextMeshProUGUI para mostrar el nivel y la experiencia
         xpText = textObj.AddComponent<TextMeshProUGUI>();
         xpText.fontSize = 32;
         xpText.color = Color.white;
@@ -100,25 +110,31 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
+    // Recibir daño
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
+
+        // Vida 0, osea no valores negtivos
         if (currentHealth < 0) currentHealth = 0;
 
         PlayEnemyCollisionSound();
         UpdateUI();
 
+        // Verifica si la salud del jugador ha llegado a cero y activa la derrota
         if (currentHealth <= 0)
         {
             GameManager.Instance.TriggerDefeat();
         }
     }
 
+    // Sumar monedas
     public void AddCoins(int amount)
     {
         coins += amount;
         UpdateUI();
 
+        // Victoria
         if (usarVictoriaPorMonedas && coins >= 5)
         {
             GameManager.Instance.TriggerVictory();
@@ -128,14 +144,16 @@ public class PlayerManager : MonoBehaviour
    
     public void AddExperience(int amount)
     {
-        xpActual += contarEnemigosAutomatico ? 1 : amount;
+        xpActual += contarEnemigosAutomatico ? 1 : amount; // +1 enemy cada vez que se mata
         bool subioNivel = false;
 
+        // Verifica si el jugador ha alcanzado la experiencia necesaria para subir de nivel
         if (xpActual >= xpTotalNivel)
         {
             nivelActual++;
-            xpTotalNivel = Mathf.Max(1, xpTotalNivel + incrementoXpPorNivel);
-            // Mantiene la barra llena en el nuevo nivel en lugar de vaciarla a 0
+            xpTotalNivel = Mathf.Max(1, xpTotalNivel + incrementoXpPorNivel);  // Garantiza que xpTotalNivel nunca sea menor que 1
+
+            // Mantiene la barra llena en el nuevo nivel 
             xpActual = xpTotalNivel;
             subioNivel = true;
         }
@@ -148,6 +166,7 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
+    // Actualiza la UI del jugador
     void UpdateUI()
     {
         // Vida
@@ -182,6 +201,7 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
+    // Audio al recoger monedas
     public void PlayCoinSound()
     {
         if (coinAudioSource != null && coinPickupClip != null)

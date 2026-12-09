@@ -8,7 +8,7 @@ public class Interactor3D : MonoBehaviour
     public KeyCode teclaInteractuar = KeyCode.E;
 
     [Header("UI en pantalla (opcional)")]
-    public TMP_Text textoInteraccion; // Texto en el HUD (ej: "Presiona [E] para abrir")
+    public TMP_Text textoInteraccion; // Texto en el HUD 
 
     void Update()
     {
@@ -19,15 +19,15 @@ public class Interactor3D : MonoBehaviour
 
         if (Physics.Raycast(rayo, out RaycastHit hit, distanciaInteraccion))
         {
-            // Buscamos si el objeto golpeado (o su padre) tiene el script ObjetoInteractuable
+            // Buscamos si el ObjetoInteractuable
             ObjetoInteractuable interactuable = hit.collider.GetComponentInParent<ObjetoInteractuable>();
 
             if (interactuable != null)
             {
-                // Dibujo verde en la vista Scene (como en el Paso 1)
+                
                 Debug.DrawLine(origen, hit.point, Color.green);
 
-                // Mostramos el mensaje en pantalla (como en el Paso 2)
+                // Mostramos el mensaje en pantalla 
                 if (textoInteraccion != null)
                 {
                     textoInteraccion.text = $"[{teclaInteractuar}] {interactuable.mensajePrompt}";

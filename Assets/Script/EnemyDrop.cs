@@ -10,7 +10,7 @@ public class EnemyDrop : MonoBehaviour
     [Header("Partícula al generarse (opcional)")]
     public ParticleSystem spawnParticlesPrefab;
     public Vector3 particleOffset = Vector3.zero;
-    public float particleDestroyDelay = 3f;
+    public float particleDestroyDelay = 3f; // Tiempo en segundos antes de destruir la partícula generada
 
     [Header("Sonido al recoger")]
     public AudioClip pickupClip;
@@ -22,16 +22,17 @@ public class EnemyDrop : MonoBehaviour
 
     private void Start()
     {
+        // Particulas asignadas
         if (spawnParticlesPrefab != null)
         {
-            Vector3 spawnPos = transform.position + particleOffset;
+            Vector3 spawnPos = transform.position + particleOffset; // Aparece al medio
             ParticleSystem particles = Instantiate(spawnParticlesPrefab, spawnPos, Quaternion.identity);
             particles.transform.SetParent(transform);
             particles.Play(true);
             Destroy(particles.gameObject, particleDestroyDelay);
         }
 
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player"); // Busca el objeto del jugador automáticamente
         if (playerObj != null)
         {
             playerTransform = playerObj.transform;
@@ -46,12 +47,13 @@ public class EnemyDrop : MonoBehaviour
 
     private void Update()
     {
-        if (collected || playerTransform == null) return;
+        if (collected || playerTransform == null) return; // Si ya fue recogido o no hay jugador, no hace nada
 
         // Comprueba la distancia horizontal para que CharacterController lo agarre siempre al pasar cerca
         Vector3 posDrop = new Vector3(transform.position.x, 0f, transform.position.z);
         Vector3 posPlayer = new Vector3(playerTransform.position.x, 0f, playerTransform.position.z);
 
+        // Distancia horizontal entre el drop y el jugador
         if (Vector3.Distance(posDrop, posPlayer) <= radioRecoleccion)
         {
             Collect();
