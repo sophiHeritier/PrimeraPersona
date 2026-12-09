@@ -43,7 +43,7 @@ public class receiveDamage : MonoBehaviour
     private int maxHealth;
     private bool isDead = false;
 
-    //contador de kills
+    //contador de kills de pm
     [Header("Kills de la partida")]
     public int kills = 0;
 
@@ -69,8 +69,8 @@ public class receiveDamage : MonoBehaviour
             playerManager = playerObj.GetComponent<PlayerManager>();
         }
 
+        // Tipo de enemy
         ConfigurarPorTag();
-
         maxHealth = health;
         ActualizarUI();
     }
@@ -104,6 +104,7 @@ public class receiveDamage : MonoBehaviour
 
         transform.localScale = new Vector3(escala, escala, escala);
 
+        
         if (agent != null)
         {
             agent.speed = speed;
@@ -161,7 +162,7 @@ public class receiveDamage : MonoBehaviour
         if (isDead) return;
         isDead = true;
 
-        // 1. Quita TODOS los colliders (padre e hijos) para eliminar la hitbox al instante
+        // Remueve la colisión del enemigo para que no interfiera con otros objetos
         foreach (Collider col in GetComponentsInChildren<Collider>())
         {
             col.enabled = false;
@@ -173,26 +174,26 @@ public class receiveDamage : MonoBehaviour
             playerManager.AddKill(1);
         }
 
-        // 2. Detiene el movimiento y colisión del NavMeshAgent
+        // Detiene el movimiento y colisión del NavMeshAgent
         if (agent != null)
         {
             agent.isStopped = true;
             agent.enabled = false;
         }
 
-        // 3. Oculta la barra de vida flotante del enemigo al morir
+        // Oculta la barra de vida
         if (healthBarFill != null && healthBarFill.transform.parent != null)
             healthBarFill.transform.parent.gameObject.SetActive(false);
         if (healthText != null)
             healthText.gameObject.SetActive(false);
 
-        // 4. Reproduce sonido de muerte sin cortarse cuando desaparezca el cuerpo
+       
         if (deathClip != null)
         {
             AudioSource.PlayClipAtPoint(deathClip, transform.position);
         }
 
-        // 5. Instancia y fuerza la reproducción de la explosión (incluso sus sub-partículas)
+    
         if (deathParticlesPrefab != null)
         {
             ParticleSystem particles = Instantiate(deathParticlesPrefab, transform.position + particleOffset, Quaternion.identity);
@@ -201,7 +202,7 @@ public class receiveDamage : MonoBehaviour
             Destroy(particles.gameObject, particleDestroyDelay);
         }
      
-        // 6. Suelta el Drop
+        // Suelta el Drop
         if (dropPrefab != null)
         {
             GameObject drop = Instantiate(dropPrefab, transform.position + dropOffset, Quaternion.identity);
@@ -220,7 +221,7 @@ public class receiveDamage : MonoBehaviour
             enemyNavigation.Die();
 
    
-        // 7. Destruye el cuerpo completamente tras X segundos
+        //Destruye el cuerpo completamente tras segundos
         Destroy(gameObject, tiempoDesaparecer);
     }
 }
